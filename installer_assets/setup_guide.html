@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CDE Turbo v3.4 — Extension Setup Guide</title>
+  <style>
+    :root {
+      --bg: #060B18;
+      --surface: rgba(15, 28, 58, 0.82);
+      --surface-solid: #0F1C3A;
+      --border: rgba(0, 180, 255, 0.28);
+      --cyan: #00D4FF;
+      --blue: #0077FF;
+      --gold: #FFD000;
+      --orange: #FF8C00;
+      --emerald: #16C956;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", "Hind Siliguri", "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 8% 10%, rgba(0, 180, 255, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 92% 14%, rgba(255, 160, 0, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(22, 201, 86, 0.10) 0%, transparent 45%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 28px 18px 56px;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Top Language Bar */
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(10, 19, 40, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .lang-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-inline-end: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .lang-btn {
+      border: 1px solid rgba(0, 180, 255, 0.24);
+      background: rgba(6, 13, 30, 0.7);
+      color: #CBD5E1;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--cyan);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      border-color: #67E8F9;
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(0, 180, 255, 0.45);
+    }
+
+    /* Hero Card */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 32px 24px;
+      border-radius: 22px;
+      border: 1.5px solid transparent;
+      background:
+        linear-gradient(160deg, rgba(10, 20, 44, 0.96), rgba(16, 30, 64, 0.96)) padding-box,
+        linear-gradient(135deg, var(--cyan), var(--blue) 45%, var(--gold) 82%, var(--orange)) border-box;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65), 0 0 36px rgba(0, 180, 255, 0.16);
+      margin-bottom: 24px;
+    }
+
+    .hero-logo-wrap {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 14px;
+      border-radius: 20px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--cyan), var(--gold), var(--orange));
+      box-shadow: 0 0 26px rgba(0, 212, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-logo-wrap img {
+      width: 72px;
+      height: 72px;
+      border-radius: 17px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(22, 201, 86, 0.16);
+      border: 1px solid rgba(22, 201, 86, 0.55);
+      color: #4ADE80;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #FFFFFF 0%, var(--cyan) 55%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      font-size: 15.5px;
+      color: #CBD5E1;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Extension Folder Location Card */
+    .path-card {
+      background: var(--surface);
+      border: 1.5px solid rgba(255, 208, 0, 0.45);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .path-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .path-card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .path-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .path-box {
+      flex: 1;
+      min-width: 240px;
+      background: #050A16;
+      border: 1px solid rgba(0, 180, 255, 0.35);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: "Consolas", "Cascadia Code", monospace;
+      font-size: 14px;
+      color: var(--cyan);
+      word-break: break-all;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 18px rgba(0, 180, 255, 0.35);
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(0, 212, 255, 0.55);
+    }
+
+    .btn-primary.copied {
+      background: linear-gradient(135deg, var(--emerald), #0E9F43);
+      box-shadow: 0 6px 18px rgba(22, 201, 86, 0.45);
+    }
+
+    .path-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Steps Grid */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .step-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), var(--orange));
+      color: #060B18;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(255, 184, 0, 0.35);
+    }
+
+    .step-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: #CBD5E1;
+    }
+
+    /* Browser quick copy pills */
+    .browser-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .b-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: rgba(5, 10, 22, 0.82);
+      border: 1px solid rgba(0, 180, 255, 0.3);
+      color: var(--cyan);
+      font-family: "Consolas", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      direction: ltr;
+    }
+
+    .b-pill:hover {
+      background: rgba(0, 180, 255, 0.18);
+      border-color: var(--gold);
+      color: #FFFFFF;
+    }
+
+    /* Mini Visual Mockup Box */
+    .visual-mock {
+      background: #050A16;
+      border: 1px solid rgba(0, 180, 255, 0.22);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #E2E8F0;
+      direction: ltr;
+    }
+
+    .mock-toggle {
+      width: 44px;
+      height: 22px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.5);
+    }
+
+    .mock-toggle::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      top: 3px;
+      right: 3px;
+    }
+
+    .mock-btn {
+      padding: 5px 11px;
+      border-radius: 7px;
+      background: rgba(0, 180, 255, 0.18);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    /* Info Footer Banner */
+    .tray-card {
+      background: linear-gradient(135deg, rgba(22, 201, 86, 0.12), rgba(0, 180, 255, 0.12));
+      border: 1px solid rgba(22, 201, 86, 0.4);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .tray-icon {
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .tray-card h3 {
+      font-size: 15.5px;
+      color: #4ADE80;
+      margin-bottom: 4px;
+    }
+
+    .tray-card p {
+      font-size: 13.5px;
+      color: #E2E8F0;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: linear-gradient(135deg, var(--emerald), #0E9F43);
+      color: #04150A;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Multilingual Switcher Bar -->
+    <div class="lang-bar" id="lang-bar">
+      <span class="lang-label">🌐 Language:</span>
+      <button class="lang-btn" data-lang="bn">বাংলা</button>
+      <button class="lang-btn" data-lang="en">English</button>
+      <button class="lang-btn" data-lang="hi">हिन्दी</button>
+      <button class="lang-btn" data-lang="ar">العربية</button>
+      <button class="lang-btn" data-lang="ur">اردو</button>
+      <button class="lang-btn" data-lang="es">Español</button>
+      <button class="lang-btn" data-lang="fr">Français</button>
+      <button class="lang-btn" data-lang="pt">Português</button>
+      <button class="lang-btn" data-lang="ru">Русский</button>
+      <button class="lang-btn" data-lang="tr">Türkçe</button>
+      <button class="lang-btn" data-lang="id">Indonesia</button>
+      <button class="lang-btn" data-lang="zh">中文</button>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-logo-wrap">
+        <img src="CDE_Extension/icons/icon128.png" alt="CDE Turbo Logo" onerror="this.style.display='none'" />
+      </div>
+      <div class="status-pill" id="t-badge">✅ Installation Complete — CDE Turbo v3.4</div>
+      <h1 id="t-hero-title">Add CDE Turbo Extension to Your Browser (30 Seconds)</h1>
+      <p id="t-hero-sub">Follow these 4 simple steps once. Your <strong>CDE_Extension</strong> folder has already been extracted right next to your Setup file!</p>
+    </section>
+
+    <!-- Extension Folder Path Box -->
+    <section class="path-card">
+      <div class="path-card-head">
+        <div class="path-card-title" id="t-path-title">📂 Your CDE_Extension Folder Location (Extracted Next to Setup EXE)</div>
+      </div>
+      <div class="path-row">
+        <div class="path-box" id="ext-path-box">CDE_Extension</div>
+        <button class="btn-primary" id="copy-path-btn" onclick="copyExtPath()">📋 <span id="t-copy-btn">Copy Folder Path</span></button>
+      </div>
+      <p class="path-note" id="t-path-note">Tip: You will also find this exact <strong>CDE_Extension</strong> folder right beside the installer file where you downloaded it.</p>
+    </section>
+
+    <!-- 4 Step-by-Step Cards -->
+    <section class="steps-grid">
+      <!-- Step 1 -->
+      <article class="step-card">
+        <div class="step-top">
+          <div class="step-num">1</div>
+          <h2 class="step-title" id="t-s1-title">Open Browser Extensions Page</h2>
+        </div>
+        <p class="step-desc" id="t-s1-desc">Click any browser link below to copy it, paste it in your browser's address bar, and press Enter:</p>
+        <div class="browser-pills">
+          <button class="b-pill" onclick="copyText('chrome://extensions')">Chrome: chrome://extensions</button>
+          <button class="b-pill" onclick="copyText('edge://extensions')">Edge: edge://extensions</button>
+          <button class="b-pill" onclick="copyText('brave://extensions')">Brave: brave://extensions</button>
+          <button class="b-pill" onclick="copyText('opera://extensions')">Opera: opera://extensions</button>
+        </div>
+      </article>
+
+      <!-- Step 2 -->
+      <article class="step-card">
+        <div class="step-top">
+          <div class="step-num">2</div>
+          <h2 class="step-title" id="t-s2-title">Turn ON Developer Mode</h2>
+        </div>
+        <p class="step-desc" id="t-s2-desc">Look at the top-right corner of the Extensions page and switch <strong>Developer mode</strong> to <strong>ON</strong>.</p>
+        <div class="visual-mock">
+          <span>Developer mode</span>
+          <div class="mock-toggle"></div>
+        </div>
+      </article>
+
+      <!-- Step 3 -->
+      <article class="step-card">
+        <div class="step-top">
+          <div class="step-num">3</div>
+          <h2 class="step-title" id="t-s3-title">Load "CDE_Extension" Folder</h2>
+        </div>
+        <p class="step-desc" id="t-s3-desc">Click <strong>Load unpacked</strong> (top-left), press <strong>Ctrl + V</strong> to paste the copied path, and select <strong>CDE_Extension</strong> — OR simply drag &amp; drop the <strong>CDE_Extension</strong> folder directly onto the page!</p>
+        <div class="visual-mock">
+          <span class="mock-btn">Load unpacked</span>
+          <span style="color:#FFD000;font-weight:700;">← CDE_Extension</span>
+        </div>
+      </article>
+
+      <!-- Step 4 -->
+      <article class="step-card">
+        <div class="step-top">
+          <div class="step-num">4</div>
+          <h2 class="step-title" id="t-s4-title">Pin &amp; Start Downloading (8x Turbo!)</h2>
+        </div>
+        <p class="step-desc" id="t-s4-desc">Open YouTube, Facebook, Instagram, or TikTok and play any video or hover any photo — click the glowing <strong>CDE Download</strong> button for 8-part high-speed downloads!</p>
+        <div class="visual-mock">
+          <span style="color:#38D6FF;font-weight:700;">▶ Download Video</span>
+          <span style="background:linear-gradient(135deg,#FFD000,#FF8C00);color:#060B18;padding:2px 8px;border-radius:6px;font-weight:800;">8x TURBO</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Background Engine Info -->
+    <section class="tray-card">
+      <div class="tray-icon">⚡</div>
+      <div>
+        <h3 id="t-tray-title">CDE Turbo Runs Silently in Background (System Tray)</h3>
+        <p id="t-tray-desc">CDE Turbo starts automatically and runs quietly near your Windows clock (System Tray) with zero slowdown. Double-click the Desktop icon or Tray icon anytime to view your Dashboard and Download History.</p>
+      </div>
+    </section>
+
+    <footer id="t-footer">CDE Turbo 8x Downloader v3.4 — Built for Instant Speed &amp; Zero Hassle</footer>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script src="ext_path.js"></script>
+  <script>
+    (function populateExtPath() {
+      const box = document.getElementById("ext-path-box");
+      if (box && typeof window.CDE_EXT_PATH === "string" && window.CDE_EXT_PATH.trim()) {
+        box.textContent = window.CDE_EXT_PATH.trim();
+      } else if (box) {
+        try {
+          const cur = decodeURIComponent(window.location.pathname || "").replace(/^\/([A-Za-z]:)/, "$1");
+          const dir = cur.substring(0, cur.lastIndexOf("/")).replace(/\//g, "\\");
+          if (dir) box.textContent = dir + "\\CDE_Extension";
+        } catch (e) {}
+      }
+    })();
+
+    const I18N = {
+      bn: {
+        dir: "ltr",
+        badge: "✅ ইনস্টলেশন সফল হয়েছে — CDE Turbo v3.4",
+        heroTitle: "মাত্র ৩০ সেকেন্ডে আপনার ব্রাউজারে CDE এক্সটেনশন যোগ করুন",
+        heroSub: "নিচের ৪টি সহজ ধাপ একবার অনুসরণ করুন। আপনার <strong>CDE_Extension</strong> ফোল্ডারটি সেটআপ ফাইলের ঠিক পাশেই তৈরি হয়ে গেছে!",
+        pathTitle: "📂 আপনার CDE_Extension ফোল্ডারের লোকেশন (সেটআপ ফাইলের পাশেই আছে)",
+        copyBtn: "ফোল্ডার পাথ কপি করুন",
+        pathNote: "টিপস: আপনি যেখানে সেটআপ ফাইলটি (CDE_Turbo_Setup.exe) রেখে ইনস্টল করেছেন, ঠিক সেখানেই <strong>CDE_Extension</strong> ফোল্ডারটি দেখতে পাবেন।",
+        s1Title: "ধাপ ১: ব্রাউজারের Extensions পেজ খুলুন",
+        s1Desc: "নিচ থেকে আপনার ব্রাউজারের লিংকে ক্লিক করে কপি করুন, তারপর ব্রাউজারের Address Bar-এ Paste (Ctrl+V) করে Enter চাপুন:",
+        s2Title: "ধাপ ২: Developer Mode চালু (ON) করুন",
+        s2Desc: "Extensions পেজের একদম উপরের ডান কোণায় থাকা <strong>Developer mode</strong> সুইচটি ক্লিক করে <strong>ON</strong> করে দিন।",
+        s3Title: "ধাপ ৩: CDE_Extension ফোল্ডারটি লোড করুন",
+        s3Desc: "উপরের বাম পাশে <strong>Load unpacked</strong> বাটনে ক্লিক করে কপি করা পাথ Paste (Ctrl+V) করে <strong>CDE_Extension</strong> সিলেক্ট করুন — অথবা ফোল্ডারটি সরাসরি টেনে এনে পেজের ওপর ছেড়ে দিন (Drag & Drop)!",
+        s4Title: "ধাপ ৪: ৮x টার্বো স্পিডে ডাউনলোড শুরু করুন!",
+        s4Desc: "এখন YouTube, Facebook, Instagram বা TikTok-এ যেকোনো ভিডিও প্লে করুন বা ছবির ওপর মাউস রাখুন — গ্লোয়িং <strong>Download Video (8x)</strong> বা ফটো ডাউনলোড বাটনে ক্লিক করলেই সুপার ফাস্ট ডাউনলোড শুরু হয়ে যাবে!",
+        trayTitle: "CDE Turbo ব্যাকগ্রাউন্ডে (System Tray) সাইলেন্টলি চলবে",
+        trayDesc: "অ্যাপটি ঘড়ির পাশে System Tray-তে চুপচাপ ব্যাকগ্রাউন্ডে রান হয়ে থাকবে যাতে কোনো বিরক্তি না হয়। ড্যাশবোর্ড বা ডাউনলোড হিস্ট্রি দেখতে চাইলে যেকোনো সময় Desktop আইকন বা Tray আইকনে ক্লিক করুন।",
+        footer: "CDE Turbo 8x Downloader v3.4 — সুপার ফাস্ট ও স্মার্ট মিডিয়া ডাউনলোডার",
+        copied: "✅ কপি হয়েছে! এখন Paste (Ctrl+V) করুন"
+      },
+      en: {
+        dir: "ltr",
+        badge: "✅ Installation Complete — CDE Turbo v3.4",
+        heroTitle: "Add CDE Turbo Extension to Your Browser (30 Seconds)",
+        heroSub: "Follow these 4 simple steps once. Your <strong>CDE_Extension</strong> folder has already been extracted right next to your Setup file!",
+        pathTitle: "📂 Your CDE_Extension Folder Location (Extracted Next to Setup EXE)",
+        copyBtn: "Copy Folder Path",
+        pathNote: "Tip: You will also find this exact <strong>CDE_Extension</strong> folder right beside your CDE_Turbo_Setup.exe installer.",
+        s1Title: "Open Browser Extensions Page",
+        s1Desc: "Click your browser link below to copy it, paste it into the address bar (Ctrl+V), and press Enter:",
+        s2Title: "Turn ON Developer Mode",
+        s2Desc: "In the top-right corner of the Extensions page, toggle <strong>Developer mode</strong> to <strong>ON</strong>.",
+        s3Title: "Load \"CDE_Extension\" Folder",
+        s3Desc: "Click <strong>Load unpacked</strong> (top-left), press <strong>Ctrl + V</strong> to paste the copied path and select <strong>CDE_Extension</strong> — OR simply drag & drop the folder onto the browser page!",
+        s4Title: "Start Downloading at 8x Turbo Speed!",
+        s4Desc: "Visit YouTube, Facebook, Instagram, or TikTok and play any video or hover any image — click the glowing <strong>Download Video (8x)</strong> or Photo button to download instantly!",
+        trayTitle: "CDE Turbo Runs Silently in Background (System Tray)",
+        trayDesc: "CDE Turbo starts automatically and runs quietly near your Windows clock with instant startup. Double-click the Desktop or System Tray icon anytime to open your Dashboard and History.",
+        footer: "CDE Turbo 8x Downloader v3.4 — Instant Startup & 8-Part Parallel Engine",
+        copied: "✅ Copied! Now press Ctrl+V to paste"
+      },
+      hi: {
+        dir: "ltr",
+        badge: "✅ इंस्टॉलेशन पूरा हुआ — CDE Turbo v3.4",
+        heroTitle: "सिर्फ 30 सेकंड में ब्राउज़र में CDE एक्सटेंशन जोड़ें",
+        heroSub: "इन 4 आसान स्टेप्स को एक बार पूरा करें। आपका <strong>CDE_Extension</strong> फ़ोल्डर सेटअप फ़ाइल के ठीक पास बना दिया गया है!",
+        pathTitle: "📂 आपका CDE_Extension फ़ोल्डर पाथ (Setup EXE के पास)",
+        copyBtn: "फ़ोल्डर पाथ कॉपी करें",
+        pathNote: "टिप: जहाँ आपने CDE_Turbo_Setup.exe रखा था, वहीं <strong>CDE_Extension</strong> फ़ोल्डर मौजूद है।",
+        s1Title: "ब्राउज़र का Extensions पेज खोलें",
+        s1Desc: "नीचे अपने ब्राउज़र लिंक पर क्लिक कर कॉपी करें, एड्रेस बार में पेस्ट (Ctrl+V) करें और Enter दबाएं:",
+        s2Title: "Developer Mode को ON करें",
+        s2Desc: "Extensions पेज के ऊपर दाईं ओर <strong>Developer mode</strong> टॉगल को <strong>ON</strong> करें।",
+        s3Title: "CDE_Extension फ़ोल्डर लोड करें",
+        s3Desc: "ऊपर बाईं ओर <strong>Load unpacked</strong> पर क्लिक करें, कॉपी किया गया पाथ पेस्ट (Ctrl+V) कर <strong>CDE_Extension</strong> चुनें — या फ़ोल्डर को सीधे पेज पर Drag & Drop करें!",
+        s4Title: "8x टर्बो स्पीड में डाउनलोड शुरू करें!",
+        s4Desc: "YouTube, Facebook, Instagram या TikTok पर कोई भी वीडियो चलाएं या फोटो पर माउस ले जाएं और <strong>Download Video (8x)</strong> बटन पर क्लिक करें!",
+        trayTitle: "CDE Turbo बैकग्राउंड (System Tray) में चुपचाप चलता है",
+        trayDesc: "यह ऐप घड़ी के पास System Tray में बैकग्राउंड में चलता रहेगा। डैशबोर्ड या हिस्ट्री देखने के लिए डेस्कटॉप या ट्रे आइकन पर क्लिक करें।",
+        footer: "CDE Turbo 8x Downloader v3.4 — तेज़ और आसान मीडिया डाउनलोडर",
+        copied: "✅ कॉपी हो गया! अब Ctrl+V से पेस्ट करें"
+      },
+      ar: {
+        dir: "rtl",
+        badge: "✅ اكتمل التثبيت بنجاح — CDE Turbo v3.4",
+        heroTitle: "أضف إضافة CDE Turbo إلى متصفحك في 30 ثانية",
+        heroSub: "اتبع هذه الخطوات الأربع البسيطة مرة واحدة فقط. تم استخراج مجلد <strong>CDE_Extension</strong> بجانب ملف التثبيت مباشرة!",
+        pathTitle: "📂 موقع مجلد CDE_Extension (بجانب ملف التثبيت)",
+        copyBtn: "نسخ مسار المجلد",
+        pathNote: "ملاحظة: ستجد مجلد <strong>CDE_Extension</strong> في نفس المجلد الذي قمت بتشغيل ملف التثبيت منه.",
+        s1Title: "افتح صفحة الإضافات في المتصفح",
+        s1Desc: "اضغط على رابط متصفحك أدناه لنسخه، ثم الصقه في شريط العنوان (Ctrl+V) واضغط Enter:",
+        s2Title: "فعّل وضع المطور (Developer Mode)",
+        s2Desc: "في الزاوية العلوية من صفحة الإضافات، قم بتشغيل خيار <strong>Developer mode</strong>.",
+        s3Title: "حمّل مجلد CDE_Extension",
+        s3Desc: "اضغط على <strong>Load unpacked</strong> ثم الصق المسار المنسوخ واختر مجلد <strong>CDE_Extension</strong> — أو ببساطة اسحب المجلد وأفلته داخل الصفحة!",
+        s4Title: "ابدأ التحميل بسرعة 8x تيربو!",
+        s4Desc: "افتح YouTube أو Facebook أو Instagram أو TikTok وشغّل أي فيديو واضغط على زر <strong>Download Video (8x)</strong> للتحميل السريع!",
+        trayTitle: "يعمل CDE Turbo بصمت في الخلفية (شريط المهام)",
+        trayDesc: "يعمل التطبيق تلقائياً في الخلفية بجانب الساعة بدون إزعاج. يمكنك فتح لوحة التحكم وسجل التحميلات في أي وقت بالضغط على الأيقونة.",
+        footer: "CDE Turbo 8x Downloader v3.4 — محرك تحميل فائق السرعة",
+        copied: "✅ تم النسخ! اضغط Ctrl+V للصق"
+      },
+      ur: {
+        dir: "rtl",
+        badge: "✅ انسٹالیشن مکمل ہوگئی — CDE Turbo v3.4",
+        heroTitle: "صرف 30 سیکنڈ میں اپنے براؤزر میں CDE ایکسٹینشن شامل کریں",
+        heroSub: "ان 4 آسان مراحل پر ایک بار عمل کریں۔ آپ کا <strong>CDE_Extension</strong> فولڈر سیٹ اپ فائل کے بالکل ساتھ بن چکا ہے!",
+        pathTitle: "📂 آپ کے CDE_Extension فولڈر کا مقام",
+        copyBtn: "فولڈر پاتھ کاپی کریں",
+        pathNote: "ٹپ: جہاں آپ نے سیٹ اپ فائل رکھی ہے وہیں <strong>CDE_Extension</strong> فولڈر موجود ہے۔",
+        s1Title: "براؤزر کا Extensions پیج کھولیں",
+        s1Desc: "نیچے اپنے براؤزر لنک پر کلک کرکے کاپی کریں، ایڈریس بار میں پیسٹ (Ctrl+V) کریں اور Enter دبائیں:",
+        s2Title: "Developer Mode آن (ON) کریں",
+        s2Desc: "صفحے کے اوپری کونے میں موجود <strong>Developer mode</strong> سوئچ کو <strong>ON</strong> کریں۔",
+        s3Title: "CDE_Extension فولڈر لوڈ کریں",
+        s3Desc: "<strong>Load unpacked</strong> پر کلک کریں، کاپی شدہ پاتھ پیسٹ کرکے <strong>CDE_Extension</strong> منتخب کریں — یا فولڈر کو سیدھا پیج پر Drag & Drop کریں!",
+        s4Title: "8x ٹربو اسپیڈ سے ڈاؤن لوڈ شروع کریں!",
+        s4Desc: "YouTube، Facebook، Instagram یا TikTok پر کوئی بھی ویڈیو چلائیں اور <strong>Download Video (8x)</strong> بٹن پر کلک کریں!",
+        trayTitle: "CDE Turbo بیک گراؤنڈ (System Tray) میں خاموشی سے چلتا ہے",
+        trayDesc: "یہ ایپ گھڑی کے پاس بیک گراؤنڈ میں خود بخود چلتی ہے۔ ڈیش بورڈ دیکھنے کے لیے کسی بھی وقت ڈیسک ٹاپ یا ٹرے آئیکن پر کلک کریں۔",
+        footer: "CDE Turbo 8x Downloader v3.4 — تیز رفتار میڈیا ڈاؤن لوڈر",
+        copied: "✅ کاپی ہوگیا! اب Ctrl+V سے پیسٹ کریں"
+      },
+      es: {
+        dir: "ltr",
+        badge: "✅ Instalación completa — CDE Turbo v3.4",
+        heroTitle: "Agrega la extensión CDE Turbo a tu navegador (30 seg)",
+        heroSub: "Sigue estos 4 sencillos pasos una sola vez. ¡Tu carpeta <strong>CDE_Extension</strong> ya se extrajo junto al instalador!",
+        pathTitle: "📂 Ubicación de tu carpeta CDE_Extension",
+        copyBtn: "Copiar ruta",
+        pathNote: "Consejo: Encontrarás la carpeta <strong>CDE_Extension</strong> justo al lado del archivo instalador.",
+        s1Title: "Abre la página de Extensiones",
+        s1Desc: "Haz clic en tu navegador para copiar el enlace, pégalo en la barra de direcciones (Ctrl+V) y presiona Enter:",
+        s2Title: "Activa el Modo Desarrollador",
+        s2Desc: "En la esquina superior derecha, activa el interruptor <strong>Developer mode / Modo de desarrollador</strong>.",
+        s3Title: "Carga la carpeta CDE_Extension",
+        s3Desc: "Haz clic en <strong>Load unpacked / Cargar descomprimida</strong>, pega la ruta (Ctrl+V) y elige <strong>CDE_Extension</strong> — ¡o arrastra y suelta la carpeta en la página!",
+        s4Title: "¡Descarga a velocidad 8x Turbo!",
+        s4Desc: "Abre YouTube, Facebook, Instagram o TikTok, reproduce un video y haz clic en el botón <strong>Download Video (8x)</strong>.",
+        trayTitle: "CDE Turbo se ejecuta en segundo plano (Bandeja del sistema)",
+        trayDesc: "Se inicia automáticamente junto al reloj de Windows. Haz doble clic en el icono del escritorio o bandeja para ver el panel y tu historial.",
+        footer: "CDE Turbo 8x Downloader v3.4 — Motor paralelo de 8 partes",
+        copied: "✅ ¡Copiado! Presiona Ctrl+V para pegar"
+      },
+      fr: {
+        dir: "ltr",
+        badge: "✅ Installation terminée — CDE Turbo v3.4",
+        heroTitle: "Ajoutez l'extension CDE Turbo à votre navigateur (30 sec)",
+        heroSub: "Suivez ces 4 étapes simples une seule fois. Votre dossier <strong>CDE_Extension</strong> a été extrait à côté de l'installateur !",
+        pathTitle: "📂 Emplacement du dossier CDE_Extension",
+        copyBtn: "Copier le chemin",
+        pathNote: "Astuce : Le dossier <strong>CDE_Extension</strong> se trouve juste à côté de CDE_Turbo_Setup.exe.",
+        s1Title: "Ouvrez la page des Extensions",
+        s1Desc: "Cliquez sur votre navigateur pour copier le lien, collez-le dans la barre d'adresse (Ctrl+V) et appuyez sur Entrée :",
+        s2Title: "Activez le Mode Développeur",
+        s2Desc: "En haut à droite de la page Extensions, activez le bouton <strong>Mode développeur</strong>.",
+        s3Title: "Chargez le dossier CDE_Extension",
+        s3Desc: "Cliquez sur <strong>Charger l'extension non empaquetée</strong>, collez le chemin (Ctrl+V) et choisissez <strong>CDE_Extension</strong> — ou glissez-déposez simplement le dossier sur la page !",
+        s4Title: "Téléchargez en vitesse 8x Turbo !",
+        s4Desc: "Lancez une vidéo sur YouTube, Facebook, Instagram ou TikTok et cliquez sur <strong>Download Video (8x)</strong>.",
+        trayTitle: "CDE Turbo fonctionne discrètement en arrière-plan",
+        trayDesc: "L'application démarre dans la zone de notification près de l'horloge Windows. Cliquez sur l'icône pour ouvrir le tableau de bord.",
+        footer: "CDE Turbo 8x Downloader v3.4 — Rapide et léger",
+        copied: "✅ Copié ! Appuyez sur Ctrl+V pour coller"
+      },
+      pt: {
+        dir: "ltr",
+        badge: "✅ Instalação concluída — CDE Turbo v3.4",
+        heroTitle: "Adicione a extensão CDE Turbo ao seu navegador (30 seg)",
+        heroSub: "Siga estes 4 passos simples uma única vez. A pasta <strong>CDE_Extension</strong> já foi extraída ao lado do instalador!",
+        pathTitle: "📂 Localização da pasta CDE_Extension",
+        copyBtn: "Copiar caminho",
+        pathNote: "Dica: A pasta <strong>CDE_Extension</strong> está exatamente ao lado do arquivo CDE_Turbo_Setup.exe.",
+        s1Title: "Abra a página de Extensões",
+        s1Desc: "Clique no link do seu navegador abaixo para copiar, cole na barra de endereço (Ctrl+V) e aperte Enter:",
+        s2Title: "Ative o Modo do Desenvolvedor",
+        s2Desc: "No canto superior direito da página de Extensões, ative o <strong>Modo do desenvolvedor</strong>.",
+        s3Title: "Carregue a pasta CDE_Extension",
+        s3Desc: "Clique em <strong>Carregar sem compactação</strong>, cole o caminho (Ctrl+V) e selecione <strong>CDE_Extension</strong> — ou arraste e solte a pasta na página!",
+        s4Title: "Baixe na velocidade 8x Turbo!",
+        s4Desc: "Abra YouTube, Facebook, Instagram ou TikTok, toque qualquer vídeo e clique em <strong>Download Video (8x)</strong>!",
+        trayTitle: "CDE Turbo roda silenciosamente em segundo plano",
+        trayDesc: "Ele fica ativo perto do relógio do Windows sem atrapalhar. Clique no ícone da área de trabalho ou bandeja para ver o painel.",
+        footer: "CDE Turbo 8x Downloader v3.4 — Motor Paralelo 8x",
+        copied: "✅ Copiado! Pressione Ctrl+V para colar"
+      },
+      ru: {
+        dir: "ltr",
+        badge: "✅ Установка завершена — CDE Turbo v3.4",
+        heroTitle: "Добавьте расширение CDE Turbo в браузер (30 сек)",
+        heroSub: "Выполните 4 простых шага один раз. Папка <strong>CDE_Extension</strong> уже извлечена рядом с установщиком!",
+        pathTitle: "📂 Путь к папке CDE_Extension",
+        copyBtn: "Копировать путь",
+        pathNote: "Совет: Папка <strong>CDE_Extension</strong> находится прямо рядом с файлом CDE_Turbo_Setup.exe.",
+        s1Title: "Откройте страницу расширений",
+        s1Desc: "Нажмите на ссылку вашего браузера для копирования, вставьте в адресную строку (Ctrl+V) и нажмите Enter:",
+        s2Title: "Включите Режим разработчика",
+        s2Desc: "В правом верхнем углу страницы расширений включите переключатель <strong>Режим разработчика</strong>.",
+        s3Title: "Загрузите папку CDE_Extension",
+        s3Desc: "Нажмите <strong>Загрузить распакованное расширение</strong>, вставьте путь (Ctrl+V) и выберите <strong>CDE_Extension</strong> — или просто перетащите папку на страницу!",
+        s4Title: "Скачивайте со скоростью 8x Turbo!",
+        s4Desc: "Откройте YouTube, Facebook, Instagram или TikTok, включите видео и нажмите <strong>Download Video (8x)</strong>!",
+        trayTitle: "CDE Turbo работает тихо в фоне (системный трей)",
+        trayDesc: "Приложение запускается автоматически рядом с часами Windows. Нажмите на значок на рабочем столе или в трее, чтобы открыть панель.",
+        footer: "CDE Turbo 8x Downloader v3.4 — 8-поточный загрузчик",
+        copied: "✅ Скопировано! Нажмите Ctrl+V"
+      },
+      tr: {
+        dir: "ltr",
+        badge: "✅ Kurulum Tamamlandı — CDE Turbo v3.4",
+        heroTitle: "CDE Turbo Eklentisini Tarayıcınıza Ekleyin (30 Saniye)",
+        heroSub: "Bu 4 kolay adımı bir kez uygulayın. <strong>CDE_Extension</strong> klasörü kurulum dosyasının hemen yanına çıkarıldı!",
+        pathTitle: "📂 CDE_Extension Klasör Konumu",
+        copyBtn: "Klasör Yolunu Kopyala",
+        pathNote: "İpucu: <strong>CDE_Extension</strong> klasörünü kurulum dosyasının hemen yanında bulabilirsiniz.",
+        s1Title: "Tarayıcı Uzantılar Sayfasını Açın",
+        s1Desc: "Aşağıdan tarayıcınızın bağlantısını kopyalayın, adres çubuğuna yapıştırın (Ctrl+V) ve Enter'a basın:",
+        s2Title: "Geliştirici Modunu AÇIN",
+        s2Desc: "Uzantılar sayfasının sağ üst köşesindeki <strong>Geliştirici modu</strong> anahtarını <strong>AÇIK</strong> konuma getirin.",
+        s3Title: "CDE_Extension Klasörünü Yükleyin",
+        s3Desc: "Sol üstten <strong>Paketlenmemiş öğe yükle</strong> seçeneğine tıklayın, yolu yapıştırıp <strong>CDE_Extension</strong> klasörünü seçin — veya klasörü doğrudan sayfaya sürükleyip bırakın!",
+        s4Title: "8x Turbo Hızında İndirmeye Başlayın!",
+        s4Desc: "YouTube, Facebook, Instagram veya TikTok'ta bir video açın ve <strong>Download Video (8x)</strong> düğmesine tıklayın!",
+        trayTitle: "CDE Turbo Arka Planda Sessizce Çalışır (Sistem Tepsisi)",
+        trayDesc: "Windows saatinin yanında sessizce çalışır. Kontrol panelini açmak için Masaüstü veya Tepsi simgesine çift tıklayın.",
+        footer: "CDE Turbo 8x Downloader v3.4 — Hızlı 8 Parçalı İndirme",
+        copied: "✅ Kopyalandı! Yapıştırmak için Ctrl+V basın"
+      },
+      id: {
+        dir: "ltr",
+        badge: "✅ Instalasi Selesai — CDE Turbo v3.4",
+        heroTitle: "Tambahkan Ekstensi CDE Turbo ke Browser Anda (30 Detik)",
+        heroSub: "Ikuti 4 langkah mudah ini satu kali saja. Folder <strong>CDE_Extension</strong> sudah diekstrak tepat di sebelah file Setup!",
+        pathTitle: "📂 Lokasi Folder CDE_Extension Anda",
+        copyBtn: "Salin Path Folder",
+        pathNote: "Tips: Folder <strong>CDE_Extension</strong> berada tepat di sebelah file installer CDE_Turbo_Setup.exe.",
+        s1Title: "Buka Halaman Ekstensi Browser",
+        s1Desc: "Klik link browser di bawah untuk menyalin, tempel di address bar (Ctrl+V), lalu tekan Enter:",
+        s2Title: "Aktifkan Mode Pengembang (Developer Mode)",
+        s2Desc: "Di pojok kanan atas halaman Ekstensi, aktifkan tombol <strong>Developer mode</strong> ke posisi <strong>ON</strong>.",
+        s3Title: "Muat Folder CDE_Extension",
+        s3Desc: "Klik <strong>Load unpacked</strong>, tempel path (Ctrl+V) lalu pilih folder <strong>CDE_Extension</strong> — atau cukup seret & lepas (Drag & Drop) folder langsung ke halaman browser!",
+        s4Title: "Mulai Download dengan Kecepatan 8x Turbo!",
+        s4Desc: "Buka YouTube, Facebook, Instagram, atau TikTok, putar video lalu klik tombol <strong>Download Video (8x)</strong>!",
+        trayTitle: "CDE Turbo Berjalan di Latar Belakang (System Tray)",
+        trayDesc: "Aplikasi berjalan otomatis di dekat jam Windows tanpa mengganggu. Klik ikon Desktop atau Tray kapan saja untuk membuka Dashboard.",
+        footer: "CDE Turbo 8x Downloader v3.4 — Mesin Paralel 8 Bagian",
+        copied: "✅ Tersalin! Tekan Ctrl+V untuk menempel"
+      },
+      zh: {
+        dir: "ltr",
+        badge: "✅ 安装完成 — CDE Turbo v3.4",
+        heroTitle: "30 秒将 CDE Turbo 扩展添加到您的浏览器",
+        heroSub: "只需完成以下 4 个简单步骤。<strong>CDE_Extension</strong> 文件夹已自动解压到安装程序旁边！",
+        pathTitle: "📂 CDE_Extension 文件夹路径（位于安装程序旁）",
+        copyBtn: "复制文件夹路径",
+        pathNote: "提示：您可以在 CDE_Turbo_Setup.exe 所在的同一文件夹中直接找到 <strong>CDE_Extension</strong>。",
+        s1Title: "打开浏览器扩展管理页面",
+        s1Desc: "点击下方您的浏览器链接复制，粘贴到地址栏 (Ctrl+V) 并按回车键：",
+        s2Title: "开启开发者模式 (Developer Mode)",
+        s2Desc: "在扩展管理页面的右上角，将 <strong>开发者模式</strong> 开关切换为 <strong>开启 (ON)</strong>。",
+        s3Title: "加载 CDE_Extension 文件夹",
+        s3Desc: "点击左上角的 <strong>加载已解压的扩展程序</strong>，粘贴路径并选择 <strong>CDE_Extension</strong> — 或直接将文件夹拖放到浏览器页面中！",
+        s4Title: "开启 8x 极速下载体验！",
+        s4Desc: "打开 YouTube、Facebook、Instagram 或 TikTok 播放任意视频，点击发光的 <strong>Download Video (8x)</strong> 按钮即可高速下载！",
+        trayTitle: "CDE Turbo 在后台静默运行（系统托盘）",
+        trayDesc: "程序会自动在 Windows 右下角托盘静默运行，随时双击桌面图标或托盘图标即可查看主界面和下载记录。",
+        footer: "CDE Turbo 8x Downloader v3.4 — 8 线程极速下载引擎",
+        copied: "✅ 已复制！按 Ctrl+V 粘贴"
+      }
+    };
+
+    let currentLang = "bn";
+
+    function applyLang(lang) {
+      const t = I18N[lang] || I18N.en;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir || "ltr";
+
+      document.getElementById("t-badge").innerHTML = t.badge;
+      document.getElementById("t-hero-title").innerHTML = t.heroTitle;
+      document.getElementById("t-hero-sub").innerHTML = t.heroSub;
+      document.getElementById("t-path-title").innerHTML = t.pathTitle;
+      document.getElementById("t-copy-btn").innerText = t.copyBtn;
+      document.getElementById("t-path-note").innerHTML = t.pathNote;
+      document.getElementById("t-s1-title").innerHTML = t.s1Title;
+      document.getElementById("t-s1-desc").innerHTML = t.s1Desc;
+      document.getElementById("t-s2-title").innerHTML = t.s2Title;
+      document.getElementById("t-s2-desc").innerHTML = t.s2Desc;
+      document.getElementById("t-s3-title").innerHTML = t.s3Title;
+      document.getElementById("t-s3-desc").innerHTML = t.s3Desc;
+      document.getElementById("t-s4-title").innerHTML = t.s4Title;
+      document.getElementById("t-s4-desc").innerHTML = t.s4Desc;
+      document.getElementById("t-tray-title").innerHTML = t.trayTitle;
+      document.getElementById("t-tray-desc").innerHTML = t.trayDesc;
+      document.getElementById("t-footer").innerHTML = t.footer;
+
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast((I18N[currentLang] || I18N.en).copied);
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast((I18N[currentLang] || I18N.en).copied);
+    }
+
+    function copyExtPath() {
+      const pathTxt = document.getElementById("ext-path-box").innerText.trim();
+      copyText(pathTxt);
+      const btn = document.getElementById("copy-path-btn");
+      btn.classList.add("copied");
+      setTimeout(() => btn.classList.remove("copied"), 1800);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+
+    // Default to Bengali if Bengali locale, else match browser language or Bengali
+    (function initLang() {
+      const nav = (navigator.language || "bn").toLowerCase().slice(0, 2);
+      applyLang(I18N[nav] ? nav : "bn");
+    })();
+  </script>
+</body>
+</html>

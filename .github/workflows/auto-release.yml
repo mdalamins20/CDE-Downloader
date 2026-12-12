@@ -1,0 +1,111 @@
+name: Build & Auto-Release CDE Turbo Windows Setup
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      changelog:
+        description: "Optional extra What's New notes (defaults to Git commit messages)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout Repository (Full History for Commit What's New)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Python Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r desktop_app/api/requirements.txt
+
+      - name: Install Inno Setup 6
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            throw "Inno Setup 6 ISCC.exe not found after installation!"
+          }
+          Write-Host "Inno Setup ready at $iscc"
+
+      - name: Compute Date Version (YYYY.MM.DD), Stamp Files & Extract Commit What's New
+        id: meta
+        shell: pwsh
+        run: |
+          $bdNow = [System.DateTimeOffset]::UtcNow.ToOffset([System.TimeSpan]::FromHours(6))
+          $baseVer = $bdNow.ToString("yyyy.MM.dd")
+
+          $existingTags = @(git tag -l "v$baseVer*")
+          $ver = $baseVer
+          $suffix = 0
+          while ($existingTags -contains "v$ver") {
+            $tagCommit = (git rev-list -n 1 "v$ver" 2>$null)
+            $headCommit = (git rev-parse HEAD)
+            if ($tagCommit -eq $headCommit) { break }
+            $suffix++
+            $ver = "$baseVer.$suffix"
+          }
+
+          $prevTag = (git describe --tags --abbrev=0 HEAD~1 2>$null)
+          $manualNotes = "${{ github.event.inputs.changelog }}".Trim()
+          if ($manualNotes) {
+            $whatsNew = $manualNotes
+          } elseif ($prevTag) {
+            $commits = @(git log "$prevTag..HEAD" --no-merges --pretty=format:"• %s")
+            $whatsNew = ($commits -join "`n").Trim()
+          } else {
+            $whatsNew = "• " + (git log -1 --pretty=%s).Trim()
+          }
+          if ([string]::IsNullOrWhiteSpace($whatsNew)) {
+            $whatsNew = "• Latest improvements, performance optimizations, and bug fixes."
+          }
+
+          $env:CDE_RELEASE_VERSION = $ver
+          $env:CDE_CHANGELOG = $whatsNew
+          python build_installer.py --ci-stamp
+
+          "version=$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "tag=v$ver" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          Write-Host "Release Version: v$ver"
+
+      - name: Build Instant ONEDIR App & Inno Setup Windows Installer EXE
+        shell: pwsh
+        env:
+          CDE_CHANGELOG_FILE: changelog_release.txt
+        run: |
+          python build_installer.py --rebuild --require-installer
+          $exePath = "dist\CDE_Turbo_Setup_v${{ steps.meta.outputs.version }}.exe"
+          if (-not (Test-Path $exePath)) {
+            throw "CRITICAL: Setup EXE was not built at $exePath!"
+          }
+          Get-ChildItem dist | Format-Table Name, Length
+
+      - name: Publish GitHub Release with Installer EXE & version.json
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: "CDE Turbo v${{ steps.meta.outputs.version }}"
+          body_path: release_body.md
+          make_latest: true
+          files: |
+            dist/CDE_Turbo_Setup_v${{ steps.meta.outputs.version }}.exe
+            dist/version.json
+            dist/CDE_Chrome_Web_Store_v${{ steps.meta.outputs.version }}.zip
+            dist/CDE_Edge_Addons_v${{ steps.meta.outputs.version }}.zip

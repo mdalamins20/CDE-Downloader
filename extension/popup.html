@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CDE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="glow-overlay"></div>
+  
+  <div class="container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-container">
+        <div class="logo-ring">
+          <img src="icons/icon48.png" width="36" height="36" alt="CDE Logo">
+        </div>
+        <div class="logo-text">
+          <h1>CDE Turbo</h1>
+          <p>8x Turbo Media Grabber</p>
+        </div>
+      </div>
+      <div class="badge">2026.12.12</div>
+    </header>
+
+    <!-- Main Toggles Section -->
+    <div class="toggles-container glass-panel">
+      <div class="toggle-card">
+        <div class="toggle-info">
+          <span class="toggle-label">Photo Download Badge</span>
+          <span class="toggle-status" id="status-text">Enabled</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="extension-toggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      
+      <div class="toggle-divider"></div>
+
+      <div class="toggle-card">
+        <div class="toggle-info">
+          <span class="toggle-label">Video 8x Turbo Button</span>
+          <span class="toggle-status" id="video-status-text">Enabled</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="video-toggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="action-card" id="batch-download-btn">
+        <div class="action-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+            <path d="M12 3v11m0 0l-4-4m4 4l4-4" stroke="#38D6FF"/>
+            <path d="M4 16v2.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V16" stroke="#FFD000"/>
+          </svg>
+        </div>
+        <div class="action-info" style="flex: 1;">
+          <span class="action-label">Download All Media on Page</span>
+          <span class="action-desc">Grabs all visible HD photos & videos instantly</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card glass-panel">
+        <div class="stat-icon downloads">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v11m0 0l-4-4m4 4l4-4"/>
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value" id="download-count">0</span>
+          <span class="stat-label">Media Saved</span>
+        </div>
+      </div>
+
+      <div class="stat-card session-card glass-panel" id="session-card">
+        <div class="stat-icon active">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value" id="session-count">0</span>
+          <span class="stat-label">Saved This Session</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Controls -->
+    <div class="settings-section glass-panel">
+      <!-- Size Filter -->
+      <div class="setting-item">
+        <div class="settings-header">
+          <h2>Photo Size Filter</h2>
+          <span class="filter-value" id="size-val">100px</span>
+        </div>
+        <p class="settings-desc">Ignore small layout images, icons, and avatars</p>
+        <div class="range-container">
+          <input type="range" id="size-slider" min="0" max="400" step="10" value="100" class="premium-slider">
+          <div class="range-labels">
+            <span>0px (All)</span>
+            <span>400px</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="settings-divider"></div>
+
+      <!-- Advanced Features -->
+      <div class="setting-item-row">
+        <div class="input-group">
+          <label for="format-select">Photo Format</label>
+          <select id="format-select" class="premium-select">
+            <option value="original">Original Format</option>
+            <option value="jpg">Convert to JPG</option>
+            <option value="png">Convert to PNG</option>
+          </select>
+        </div>
+        
+        <div class="input-group">
+          <label for="drive-select">Select Drive</label>
+          <select id="drive-select" class="premium-select">
+            <option value="PhotoDownloads">Downloads (Default)</option>
+            <option value="C:\">Drive C:\</option>
+            <option value="D:\">Drive D:\</option>
+            <option value="E:\">Drive E:\</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="setting-item" style="margin-top: 10px;">
+        <label for="folder-input" style="font-size: 12px; font-weight: 600; color: var(--text-secondary); display: block; margin-bottom: 6px;">Save Location Path (Folder or Drive)</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="folder-input" class="premium-input" style="flex: 1;" placeholder="e.g. D:\Videos or E:\Downloads" value="PhotoDownloads">
+          <button type="button" id="browse-folder-btn" class="browse-btn">📂 Browse...</button>
+        </div>
+        <div id="drive-pills-container" style="display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap;">
+          <button type="button" class="drive-pill" data-drive="C:\">C:\</button>
+          <button type="button" class="drive-pill" data-drive="D:\">D:\</button>
+          <button type="button" class="drive-pill" data-drive="E:\">E:\</button>
+          <button type="button" class="drive-pill" data-drive="PhotoDownloads">Downloads</button>
+        </div>
+      </div>
+
+
+    </div>
+
+    <!-- Recent Downloads Panel -->
+    <div class="recent-panel glass-panel">
+      <div class="recent-header">
+        <h2>Recent Downloads</h2>
+        <div class="recent-actions">
+          <button id="clear-history-btn" class="clear-history-btn">Clear History</button>
+          <span class="recent-count" id="recent-count-badge">0</span>
+        </div>
+      </div>
+      <div class="recent-list" id="recent-list-container">
+        <!-- Injected dynamically via JS -->
+        <p class="no-recent-msg">No files downloaded yet</p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-info">Hover over any photo or video to download instantly</div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

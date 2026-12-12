@@ -1,0 +1,958 @@
+/* ══════════════════════════════════════════════════════════════════
+   CDE Turbo v3.3 — Official Logo Theme (Cosmic Obsidian + Cyan + Gold)
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Photo Download Floating Badge (Unmistakable Download Arrow + Gold Tray) */
+.photo-downloader-btn {
+  all: initial;
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid transparent !important;
+  background:
+    linear-gradient(145deg, rgba(6, 12, 28, 0.94) 0%, rgba(15, 29, 62, 0.94) 100%) padding-box,
+    linear-gradient(135deg, #00D4FF 0%, #0066FF 45%, #FFD000 82%, #FF6B00 100%) border-box !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  box-shadow:
+    0 6px 18px rgba(0, 180, 255, 0.35),
+    0 3px 10px rgba(255, 160, 0, 0.22),
+    0 2px 6px rgba(0, 0, 0, 0.65) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  opacity: 0 !important;
+  transform: scale(0.88) translate3d(0, 0, 0) !important;
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease !important;
+  pointer-events: auto !important;
+  box-sizing: border-box !important;
+}
+
+.photo-downloader-btn.visible {
+  opacity: 1 !important;
+  transform: scale(1) translate3d(0, 0, 0) !important;
+}
+
+.photo-downloader-btn:hover {
+  transform: scale(1.09) translateY(-1px) !important;
+  background:
+    linear-gradient(145deg, rgba(10, 22, 52, 0.98) 0%, rgba(20, 42, 92, 0.98) 100%) padding-box,
+    linear-gradient(135deg, #FFD000 0%, #FF8C00 50%, #00D4FF 100%) border-box !important;
+  box-shadow:
+    0 8px 24px rgba(0, 212, 255, 0.55),
+    0 4px 16px rgba(255, 208, 0, 0.42),
+    0 2px 8px rgba(0, 0, 0, 0.75) !important;
+}
+
+.photo-downloader-btn:active {
+  transform: scale(0.94) translate3d(0, 0, 0) !important;
+}
+
+.photo-downloader-btn svg {
+  width: 21px !important;
+  height: 21px !important;
+  pointer-events: none !important;
+  filter: drop-shadow(0 1px 4px rgba(0, 212, 255, 0.45)) !important;
+  transition: transform 0.2s ease !important;
+}
+
+.photo-downloader-btn:hover svg {
+  transform: translateY(1.5px) !important;
+}
+
+.photo-downloader-btn.success {
+  background: linear-gradient(135deg, #16C956, #0E9F43) !important;
+  border-color: #4ADE80 !important;
+  box-shadow: 0 6px 20px rgba(22, 201, 86, 0.55) !important;
+}
+.photo-downloader-btn.success svg { color: #ffffff !important; stroke: #ffffff !important; }
+
+.photo-downloader-btn.error {
+  background: linear-gradient(135deg, #FF3B30, #DC2626) !important;
+  border-color: #FCA5A5 !important;
+  box-shadow: 0 6px 20px rgba(255, 59, 48, 0.55) !important;
+}
+.photo-downloader-btn.error svg { color: #ffffff !important; stroke: #ffffff !important; }
+
+/* Video Download Floating Pill (Signature CDE Turbo Logo Neon Frame + 8x Badge) */
+.video-downloader-btn {
+  all: initial;
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  height: 38px !important;
+  padding: 0 12px 0 9px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid transparent !important;
+  background:
+    linear-gradient(135deg, rgba(6, 13, 30, 0.95) 0%, rgba(12, 27, 62, 0.95) 55%, rgba(17, 36, 78, 0.95) 100%) padding-box,
+    linear-gradient(120deg, #00D4FF 0%, #0066FF 42%, #FFD000 78%, #FF5E1A 100%) border-box !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  box-shadow:
+    0 8px 24px rgba(0, 180, 255, 0.34),
+    0 4px 14px rgba(255, 140, 0, 0.22),
+    0 3px 8px rgba(0, 0, 0, 0.65) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  opacity: 0 !important;
+  transform: translateY(-4px) scale(0.95) !important;
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease !important;
+  pointer-events: auto !important;
+  box-sizing: border-box !important;
+  color: #F8FAFC !important;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2px !important;
+  white-space: nowrap !important;
+  user-select: none !important;
+}
+
+.video-downloader-btn.visible {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+.video-downloader-btn:hover {
+  transform: translateY(-2px) scale(1.03) !important;
+  background:
+    linear-gradient(135deg, rgba(10, 22, 52, 0.98) 0%, rgba(16, 40, 92, 0.98) 60%, rgba(22, 48, 108, 0.98) 100%) padding-box,
+    linear-gradient(120deg, #FFD000 0%, #FF7A00 45%, #00D4FF 100%) border-box !important;
+  box-shadow:
+    0 10px 28px rgba(0, 212, 255, 0.50),
+    0 5px 18px rgba(255, 208, 0, 0.36),
+    0 3px 10px rgba(0, 0, 0, 0.72) !important;
+}
+
+.video-downloader-btn:active {
+  transform: scale(0.96) translateY(0) !important;
+}
+
+.video-downloader-btn svg {
+  width: 22px !important;
+  height: 22px !important;
+  pointer-events: none !important;
+  flex-shrink: 0 !important;
+  filter: drop-shadow(0 1px 4px rgba(0, 212, 255, 0.45)) !important;
+}
+
+.cde-vbtn-label {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  font-size: 12.5px !important;
+  line-height: 1 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+}
+
+.cde-vbtn-turbo {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 2px 6px !important;
+  border-radius: 6px !important;
+  background: linear-gradient(135deg, #FFD000 0%, #FF8C00 100%) !important;
+  color: #060B18 !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.3px !important;
+  line-height: 1.1 !important;
+  box-shadow: 0 2px 8px rgba(255, 184, 0, 0.45) !important;
+}
+
+.video-downloader-btn.success {
+  background: linear-gradient(135deg, #16C956, #0E9F43) !important;
+  border-color: #4ADE80 !important;
+}
+.video-downloader-btn.success svg { color: #ffffff !important; stroke: #ffffff !important; }
+
+.video-downloader-btn.error {
+  background: linear-gradient(135deg, #FF3B30, #DC2626) !important;
+  border-color: #FCA5A5 !important;
+}
+.video-downloader-btn.error svg { color: #ffffff !important; stroke: #ffffff !important; }
+
+/* Spin Keyframe for loading state */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.video-downloader-btn.loading svg,
+.video-downloader-btn svg[style*="spin"] {
+  animation: spin 1s linear infinite !important;
+}
+
+/* CDE Modal Overlay */
+.video-downloader-modal-overlay {
+  all: initial;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(4, 8, 18, 0.72) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  z-index: 2147483647 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 0;
+  transition: opacity 0.28s ease !important;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+.video-downloader-modal-overlay.visible {
+  opacity: 1;
+}
+
+/* CDE Download File Info Modal Box */
+.video-downloader-modal {
+  all: initial;
+  background:
+    linear-gradient(160deg, rgba(8, 16, 36, 0.96) 0%, rgba(14, 26, 56, 0.96) 100%) padding-box,
+    linear-gradient(135deg, rgba(0, 212, 255, 0.85) 0%, rgba(0, 102, 255, 0.5) 48%, rgba(255, 208, 0, 0.8) 100%) border-box !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1.5px solid transparent !important;
+  border-radius: 16px !important;
+  width: 410px !important;
+  max-width: 94vw !important;
+  padding: 24px !important;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.75),
+    0 0 36px rgba(0, 180, 255, 0.18),
+    0 0 24px rgba(255, 160, 0, 0.12) !important;
+  transform: translateY(12px) scale(0.97);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  color: #F8FAFC !important;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif !important;
+  box-sizing: border-box !important;
+}
+
+.video-downloader-modal-overlay.visible .video-downloader-modal {
+  transform: translateY(0) scale(1);
+}
+
+.vdm-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 18px !important;
+  border-bottom: 1px solid rgba(0, 180, 255, 0.2) !important;
+  padding-bottom: 12px !important;
+}
+
+.vdm-title {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  color: #FFFFFF !important;
+  letter-spacing: 0.2px !important;
+}
+
+.vdm-close {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #94A3B8 !important;
+  cursor: pointer !important;
+  font-size: 18px !important;
+  width: 30px !important;
+  height: 30px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  border-radius: 8px !important;
+  transition: all 0.18s ease !important;
+}
+
+.vdm-close:hover {
+  background: rgba(255, 59, 48, 0.22) !important;
+  border-color: rgba(255, 59, 48, 0.5) !important;
+  color: #FFFFFF !important;
+}
+
+.vdm-body {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+
+.vdm-form-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+.vdm-label {
+  font-size: 12.5px !important;
+  color: #CBD5E1 !important;
+  font-weight: 600 !important;
+}
+
+.vdm-select, .vdm-input {
+  background: rgba(4, 9, 22, 0.65) !important;
+  border: 1px solid rgba(0, 180, 255, 0.24) !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  color: #FFFFFF !important;
+  font-size: 13.5px !important;
+  outline: none !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.vdm-select:focus, .vdm-input:focus {
+  border-color: #00D4FF !important;
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.18) !important;
+}
+
+.vdm-select option {
+  background: #0B1530 !important;
+  color: #FFFFFF !important;
+}
+
+/* Mode Switcher Tabs */
+.vdm-tabs {
+  display: flex !important;
+  background: rgba(4, 9, 22, 0.72) !important;
+  border: 1px solid rgba(0, 180, 255, 0.18) !important;
+  padding: 4px !important;
+  border-radius: 10px !important;
+  gap: 4px !important;
+  margin-bottom: 6px !important;
+}
+
+.vdm-tab {
+  flex: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 8px 10px !important;
+  border-radius: 8px !important;
+  border: none !important;
+  background: transparent !important;
+  color: #94A3B8 !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.vdm-tab:hover {
+  color: #FFFFFF !important;
+  background: rgba(0, 180, 255, 0.12) !important;
+}
+
+.vdm-tab.active {
+  background: linear-gradient(135deg, #0077FF 0%, #00B4FF 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 12px rgba(0, 180, 255, 0.45) !important;
+}
+
+.vdm-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+}
+
+.vdm-drive-row {
+  display: flex !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+
+.vdm-browse-btn {
+  padding: 10px 14px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 208, 0, 0.35) !important;
+  background: rgba(255, 208, 0, 0.1) !important;
+  color: #FFD000 !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: all 0.2s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.vdm-browse-btn:hover {
+  background: rgba(255, 208, 0, 0.2) !important;
+  border-color: #FFD000 !important;
+  color: #FFFFFF !important;
+}
+
+.vdm-pills {
+  display: flex !important;
+  gap: 6px !important;
+  margin-top: 6px !important;
+  flex-wrap: wrap !important;
+}
+
+.vdm-pill {
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  background: rgba(0, 180, 255, 0.08) !important;
+  color: #93C5FD !important;
+  border: 1px solid rgba(0, 180, 255, 0.22) !important;
+  cursor: pointer !important;
+  transition: all 0.18s ease !important;
+}
+
+.vdm-pill:hover, .vdm-pill.active {
+  background: linear-gradient(135deg, #0077FF, #00B4FF) !important;
+  color: #FFFFFF !important;
+  border-color: #38D6FF !important;
+  box-shadow: 0 2px 10px rgba(0, 180, 255, 0.35) !important;
+}
+
+.vdm-remember-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-top: 8px !important;
+  margin-bottom: 4px !important;
+  cursor: pointer !important;
+}
+
+.vdm-checkbox {
+  width: 16px !important;
+  height: 16px !important;
+  cursor: pointer !important;
+  accent-color: #00B4FF !important;
+  margin: 0 !important;
+}
+
+.vdm-checkbox-label {
+  font-size: 12px !important;
+  color: #94A3B8 !important;
+  cursor: pointer !important;
+  user-select: none !important;
+}
+
+.vdm-footer {
+  margin-top: 22px !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+}
+
+.vdm-btn {
+  padding: 10px 18px !important;
+  border-radius: 10px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  border: 1px solid transparent !important;
+  transition: all 0.2s ease !important;
+}
+
+.vdm-btn-cancel {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #E2E8F0 !important;
+}
+
+.vdm-btn-cancel:hover {
+  background: rgba(255, 59, 48, 0.2) !important;
+  border-color: rgba(255, 59, 48, 0.45) !important;
+  color: #FFFFFF !important;
+}
+
+.vdm-btn-download {
+  background: linear-gradient(135deg, #0077FF 0%, #00B4FF 65%, #16C956 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 18px rgba(0, 180, 255, 0.4) !important;
+}
+
+.vdm-btn-download:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 24px rgba(0, 212, 255, 0.55) !important;
+}
+
+/* IDM Progress Modal */
+.hd-progress-modal-overlay {
+  all: initial;
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  z-index: 2147483647 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 0;
+  transition: opacity 0.3s ease !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  pointer-events: none !important;
+}
+
+.hd-progress-modal-overlay.visible {
+  opacity: 1;
+  pointer-events: auto !important;
+}
+
+.hd-progress-modal {
+  all: initial;
+  background: rgba(17, 24, 39, 0.95) !important;
+  backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 12px !important;
+  width: 380px !important;
+  padding: 18px !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5) !important;
+  color: #ffffff !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  box-sizing: border-box !important;
+}
+
+.hdp-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  padding-bottom: 10px !important;
+}
+
+.hdp-title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  color: #38bdf8 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.hdp-close {
+  background: transparent !important;
+  border: none !important;
+  color: #9ca3af !important;
+  cursor: pointer !important;
+  font-size: 20px !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+
+.hdp-close:hover {
+  color: #ffffff !important;
+}
+
+.hdp-bar-container {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 6px !important;
+  height: 10px !important;
+  width: 100% !important;
+  overflow: hidden !important;
+}
+
+.hdp-bar {
+  background: linear-gradient(90deg, #0284c7, #38bdf8) !important;
+  height: 100% !important;
+  width: 0% !important;
+  transition: width 0.3s ease !important;
+  border-radius: 6px !important;
+}
+
+.hdp-stats {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  font-size: 12px !important;
+  color: #d1d5db !important;
+  background: rgba(0, 0, 0, 0.25) !important;
+  padding: 8px 12px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.hdp-row {
+  display: flex !important;
+  justify-content: space-between !important;
+}
+
+.hdp-row span:first-child {
+  color: #94a3b8 !important;
+}
+
+.hdp-actions {
+  display: flex !important;
+  gap: 8px !important;
+  justify-content: flex-end !important;
+  margin-top: 4px !important;
+}
+
+.hdp-btn {
+  padding: 7px 14px !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  border: 1px solid transparent !important;
+  transition: all 0.2s ease !important;
+}
+
+.hdp-btn-open {
+  background: #10b981 !important;
+  color: #ffffff !important;
+}
+
+.hdp-btn-open:hover {
+  background: #059669 !important;
+}
+
+.hdp-btn-folder {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+.hdp-btn-folder:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* ── CDE Logo-Themed Quality Dropdown ─────────────────────────── */
+.idm-quality-dropdown {
+  all: initial;
+  position: fixed !important;
+  z-index: 2147483647 !important;
+  min-width: 350px !important;
+  max-width: 520px !important;
+  background:
+    linear-gradient(160deg, rgba(7, 14, 32, 0.97) 0%, rgba(13, 25, 54, 0.97) 100%) padding-box,
+    linear-gradient(135deg, #00D4FF 0%, #0066FF 48%, #FFD000 100%) border-box !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border: 1.5px solid transparent !important;
+  border-radius: 12px !important;
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.78),
+    0 0 26px rgba(0, 180, 255, 0.22) !important;
+  padding: 6px 0 !important;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif !important;
+  color: #F8FAFC !important;
+  user-select: none !important;
+  overflow: hidden !important;
+}
+
+.idm-qd-header {
+  padding: 8px 14px 10px 14px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #FFD000 !important;
+  background: rgba(0, 180, 255, 0.08) !important;
+  border-bottom: 1px solid rgba(0, 180, 255, 0.2) !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.idm-qd-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 9px 14px !important;
+  font-size: 12.5px !important;
+  color: #E2E8F0 !important;
+  cursor: pointer !important;
+  transition: background 0.14s ease, color 0.14s ease !important;
+}
+
+.idm-qd-item:hover {
+  background: linear-gradient(90deg, #0066FF 0%, #00B4FF 100%) !important;
+  color: #FFFFFF !important;
+}
+
+.idm-qd-left {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  max-width: 260px !important;
+}
+
+.idm-qd-right {
+  font-weight: 700 !important;
+  color: #38D6FF !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.idm-qd-item:hover .idm-qd-right {
+  color: #FFD000 !important;
+}
+
+/* ── CDE Logo-Themed Live 8-Segment Progress Window ───────────── */
+.hd-progress-modal-overlay.idm-wide {
+  display: block !important;
+  position: fixed !important;
+  top: auto !important;
+  left: auto !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  width: 520px !important;
+  max-width: 94vw !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  background:
+    linear-gradient(165deg, #070E20 0%, #0D1936 100%) padding-box,
+    linear-gradient(135deg, #00D4FF 0%, #0066FF 45%, #FFD000 82%, #FF6B00 100%) border-box !important;
+  border: 1.5px solid transparent !important;
+  border-radius: 14px !important;
+  box-shadow:
+    0 20px 54px rgba(0, 0, 0, 0.82),
+    0 0 32px rgba(0, 180, 255, 0.22),
+    0 0 20px rgba(255, 160, 0, 0.14) !important;
+  color: #F8FAFC !important;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  text-align: left !important;
+}
+
+.hd-progress-modal-overlay.idm-wide * {
+  box-sizing: border-box !important;
+}
+
+.idm-prog-titlebar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 10px 14px !important;
+  background: linear-gradient(90deg, #050A16 0%, #0B1733 100%) !important;
+  border-bottom: 1px solid rgba(0, 180, 255, 0.22) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  gap: 10px !important;
+}
+
+.idm-prog-titlebar > span {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+
+.idm-prog-body {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  padding: 12px 14px 14px 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  overflow: hidden !important;
+}
+
+.idm-info-box {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  background: rgba(6, 13, 30, 0.78) !important;
+  border: 1px solid rgba(0, 180, 255, 0.2) !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  font-size: 12px !important;
+  overflow: hidden !important;
+}
+
+.idm-info-url {
+  display: block !important;
+  width: 100% !important;
+  max-width: 464px !important;
+  min-width: 0 !important;
+  color: #38D6FF !important;
+  font-size: 11.5px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  margin-bottom: 4px !important;
+}
+
+.idm-info-grid {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  display: grid !important;
+  grid-template-columns: 125px minmax(0, 1fr) !important;
+  row-gap: 3px !important;
+  column-gap: 10px !important;
+}
+
+.idm-info-k {
+  color: #94A3B8 !important;
+  white-space: nowrap !important;
+}
+
+.idm-info-v {
+  color: #F8FAFC !important;
+  font-weight: 600 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  min-width: 0 !important;
+}
+
+.idm-green-bar-track {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 16px !important;
+  background: #0F1C3A !important;
+  border: 1px solid rgba(0, 180, 255, 0.3) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+.idm-green-bar-fill {
+  height: 100% !important;
+  width: 0% !important;
+  background: linear-gradient(90deg, #00B4FF 0%, #16C956 55%, #FFD000 100%) !important;
+  transition: width 0.2s linear !important;
+  box-shadow: 0 0 12px rgba(22, 201, 86, 0.5) !important;
+}
+
+.idm-controls-row {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+
+.idm-ctrl-group {
+  display: flex !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+}
+
+.idm-ctrl-btn {
+  padding: 6px 14px !important;
+  background: #101E3E !important;
+  color: #E2E8F0 !important;
+  border: 1px solid rgba(0, 180, 255, 0.28) !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: all 0.16s ease !important;
+  white-space: nowrap !important;
+}
+
+.idm-ctrl-btn:hover {
+  background: #172B57 !important;
+  border-color: #00D4FF !important;
+  color: #FFFFFF !important;
+}
+
+.idm-ctrl-btn.primary {
+  background: linear-gradient(135deg, #0077FF, #00B4FF) !important;
+  border-color: #38D6FF !important;
+  color: #FFFFFF !important;
+}
+
+.idm-ctrl-btn.danger:hover {
+  background: linear-gradient(135deg, #FF3B30, #DC2626) !important;
+  border-color: #FCA5A5 !important;
+}
+
+.idm-seg-heading {
+  width: 100% !important;
+  text-align: center !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: #FFD000 !important;
+  margin-top: 2px !important;
+}
+
+.idm-seg-bar {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: grid !important;
+  grid-template-columns: repeat(8, 1fr) !important;
+  height: 15px !important;
+  background: #0B1530 !important;
+  border: 1px solid rgba(0, 180, 255, 0.35) !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+}
+
+.idm-seg-slot {
+  position: relative !important;
+  height: 100% !important;
+  border-right: 1px solid rgba(255, 208, 0, 0.55) !important;
+  background: #0F1E40 !important;
+  overflow: hidden !important;
+}
+
+.idm-seg-slot:last-child {
+  border-right: none !important;
+}
+
+.idm-seg-fill {
+  height: 100% !important;
+  width: 0% !important;
+  background: linear-gradient(180deg, #38D6FF 0%, #0077FF 65%, #004EC4 100%) !important;
+  transition: width 0.2s linear !important;
+}
+
+.idm-conn-table-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  background: #060C1C !important;
+  border: 1px solid rgba(0, 180, 255, 0.22) !important;
+  border-radius: 8px !important;
+  max-height: 145px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.idm-conn-table {
+  width: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
+  font-size: 11.5px !important;
+}
+
+.idm-conn-table th {
+  text-align: left !important;
+  padding: 5px 8px !important;
+  background: #0E1B3A !important;
+  color: #93C5FD !important;
+  border-bottom: 1px solid rgba(0, 180, 255, 0.22) !important;
+  position: sticky !important;
+  top: 0 !important;
+}
+
+.idm-conn-table td {
+  padding: 3.5px 8px !important;
+  color: #E2E8F0 !important;
+  border-bottom: 1px solid rgba(0, 180, 255, 0.07) !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
